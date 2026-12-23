@@ -11,21 +11,18 @@
 # * `SSH_KEY_PATH`; OpenSSH key path.
 #
 
-############################################################################
-# @section Lifecycle
-# @description Plugin lifecycle functions.
-#
+typeset -g SSH_KEY_PATH
 
 openssl_plugin_init() {
     builtin emulate -L zsh
 
-    @zplugins_envvar_save openssl SSH_KEY_PATH
-    typeset -g SSH_KEY_PATH="~/.ssh/rsa_id"
+    zplugins_envvar_save openssl SSH_KEY_PATH
+    SSH_KEY_PATH="~/.ssh/rsa_id"
 }
 
 # @internal
 openssl_plugin_unload() {
     builtin emulate -L zsh
 
-    @zplugins_envvar_restore openssl SSH_KEY_PATH
+    zplugins_envvar_restore openssl SSH_KEY_PATH
 }
