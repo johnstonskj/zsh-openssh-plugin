@@ -6,7 +6,7 @@
 # @version: 0.1.1
 # @license: MIT AND Apache-2.0
 #
-# ### Public Variables
+# ### Variables
 #
 # * `SSH_KEY_PATH`; OpenSSH key path.
 #
